@@ -26,7 +26,7 @@ from .rules import judge_new_file
 REMINDER = (
     "no-git-slop is active. Keep the repo tidy:\n"
     "- Edit existing files; never create *_v2, *_new, *_fixed or backup copies.\n"
-    "- Report summaries in chat, not in new .md files.\n"
+    "- Report summaries in chat. Lasting findings go in the doc on that topic, not a new .md file.\n"
     "- Throwaway scripts go in {scratch}/ (git-ignored); delete them when done.\n"
     "- Before adding a function, check what exists: `no-git-slop index <dir>`.\n"
     "- Stage files by path, never `git add -A` or `git add .`; one change per commit.\n"

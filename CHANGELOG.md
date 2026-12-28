@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `clean-code` skill: reuse what exists, finish a change everywhere it is repeated, and update the existing file on a topic instead of adding another. Evidence and test runs are in `docs/research/clean-codebases.md` on the `research` branch.
+
+### Changed
+
+- The session-start reminder says where lasting findings go: the existing doc on that topic, not a new `.md` file.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added

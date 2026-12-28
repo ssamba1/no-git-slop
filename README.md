@@ -77,7 +77,7 @@ no-git-slop explain [rule]                                      what a rule does
 no-git-slop doctor                                              what it sees in this repo
 ```
 
-`ngs` is a short alias. Skills: `/no-git-slop:tidy` (end-of-task cleanup), `/no-git-slop:commit` (split work into small commits), `/no-git-slop:learn` (tune the config). Agents: `slop-minimizer` (strip what the task didn't need) and `slop-reviewer` (read-only review).
+`ngs` is a short alias. Skills: `/no-git-slop:clean-code` (how to write code and notes that keep the repo easy to work in; Claude can load it by itself when you ask for code or docs), `/no-git-slop:tidy` (end-of-task cleanup), `/no-git-slop:commit` (split work into small commits), `/no-git-slop:learn` (tune the config). Agents: `slop-minimizer` (strip what the task didn't need) and `slop-reviewer` (read-only review).
 
 ## Configure
 
@@ -102,10 +102,10 @@ A broken config falls back to the defaults, and hooks fail open on internal erro
 
 ## Limits
 
-- It catches repo-level mess and the AI code habits above. It can't make code good; `check --deep` runs jscpd, vulture or knip if installed.
+- The checks catch repo-level mess and the AI code habits above. They can't make code good; the `clean-code` skill guides that, and like any written rule it can be missed. `check --deep` runs jscpd, vulture or knip if installed.
 - Shell commands built at runtime can't be read statically; the end-of-turn sweep catches those files.
 - The writing and code checks are patterns, so humans trip some warnings too. On 738 Python standard library files, scanned whole, none was blocked and 25 got a warning.
-- On short lab tasks, current Claude and Codex models rarely made these mistakes, so the measured benefit there is zero. It is a backstop for long sessions, weaker models, other agents and people. The evaluations and research are on the [`research` branch](https://github.com/ssamba1/no-git-slop/tree/research).
+- On short lab tasks, current Claude and Codex models rarely made these mistakes, so the measured benefit there is zero. In a cluttered repo with six chained tasks, both runs without the `clean-code` skill split one topic over two files and left a note they had just proved wrong; with it, none of three runs split a topic and one left the wrong note (too few runs to prove anything). It is a backstop for long sessions, weaker models, other agents and people. The evaluations and research are on the [`research` branch](https://github.com/ssamba1/no-git-slop/tree/research).
 
 ## License
 
