@@ -23,4 +23,5 @@ jobs:
       - name: Check this repo with its own rules
         run: |
           python bin/no-git-slop check --range "$(git rev-list --max-parents=0 HEAD)..HEAD"
-          python bin/no-git-slop commits "$(git rev-list --max-parents=0 HEAD)..HEAD"
+          # From v0.4.0 on: two older subjects break the current rules and are already public.
+          python bin/no-git-slop commits 255076f1a7ec789d06e30a24f58657d529b98fbe..HEAD
