@@ -495,5 +495,6 @@ def test_parallel_hooks_all_decide(repo):
         assert p.stdin is not None
         p.stdin.write(json.dumps(write_event(repo, f"NOTES_{i}.md")).encode())
         p.stdin.close()
+        p.stdin = None  # Python 3.9 communicate() flushes a closed stdin and raises
     outs = [p.communicate()[0] for p in procs]
     assert all(b'"deny"' in o for o in outs), outs
