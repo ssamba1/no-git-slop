@@ -1,6 +1,6 @@
 # Does a clean codebase help coding agents?
 
-**Short answer (2026-12-28):** yes on cost and rework, not on pass rate. Agents working in cleaner code re-read less and use somewhat fewer tokens, but they finish about the same share of tasks. The bigger risk is the other direction: agents leave half-finished changes, stale notes and copied patterns that later agents then follow. The `clean-code` skill targets those.
+**Short answer (2026-12-28):** yes on cost and rework, not on pass rate. Agents working in cleaner code re-read less and use somewhat fewer tokens, but they finish about the same share of tasks. The bigger risk is the other direction: agents leave half-finished changes, stale notes and copied patterns that later agents then follow. The plugin targets those. In a 36-run pilot it got wrong notes fixed every time, but its `clean-code` skill never loaded by itself, so the skill gets no credit for that.
 
 Every arXiv paper below was resolved on arXiv and its title and authors matched. All are preprints as far as I checked. Numbers come from abstracts unless marked "full text".
 
@@ -17,6 +17,8 @@ Every arXiv paper below was resolved on arXiv and its title and authors matched.
 | Agents reuse less and duplicate more as a session goes on: duplicated logic in 50.8% of task chains by turn 5 | [Ma et al., 2609.35357](https://arxiv.org/abs/2609.35357) |
 | Docs that disagree with the code changed agent behavior in 32.7 to 41.6% of solved runs. Agents noticed the conflict in at most 7.54% of affected runs. More stale copies made it worse | [Lyu et al., 2612.33345](https://arxiv.org/abs/2612.33345) |
 | Agents followed stale instruction files, and none repaired the file | [Mehtiyev et al., 2611.09802](https://arxiv.org/abs/2611.09802) |
+| One stale sentence placed in four kinds of file, 1,608 runs: it influenced agents far more from AGENTS.md than from a code comment. The planned main test, on final patches, was not significant (full text) | [Sheikh, 2612.33355](https://arxiv.org/abs/2612.33355) |
+| Agents followed a stale instruction file in 90.1% of choices. One sentence giving the code precedence raised code-following from 4.2% to 91.4% | [Xu and Wu, 2610.30571](https://arxiv.org/abs/2610.30571) |
 | Instruction files and working notes were 60.5% of agents' documentation activity, ordinary technical docs 10.6% | [Gao and Chen, 2608.20195](https://arxiv.org/abs/2608.20195) |
 | A model picking files from folder and file names alone found 46.5% of the right files, against 35.2% for keyword search. The study cannot credit the folder hierarchy itself | [Bajaj, 2609.35918](https://arxiv.org/abs/2609.35918) |
 
@@ -49,7 +51,7 @@ A written skill has limits. In earlier work here, quality prompts lowered the st
 
 ## Does the skill work?
 
-A small test on 2026-12-28, not a benchmark. The agents were subagents in the maintainer's own setup, so they also followed the maintainer's global coding rules. The skill was handed to them, so this does not test whether it loads by itself.
+A small test on 2026-12-28, not a benchmark. The agents were subagents in the maintainer's own setup, so they also followed the maintainer's global coding rules. The skill was handed to them. The pilot below tests whether it loads by itself.
 
 **Short tasks: no benefit.** Three single tasks in a tidy repo, one run each on Sonnet and Haiku without the skill. All six reused the helpers, updated the docs and added to the existing research file.
 
@@ -65,5 +67,22 @@ A small test on 2026-12-28, not a benchmark. The agents were subagents in the ma
 
 - With the skill, runs used about 7 to 9% more tokens than the same model without it.
 - One Haiku run with the first draft fixed the old timing in one note but quoted the outdated number in another.
-- After the revised run, the rule about wrong statements was reworded once more. That wording has not been tested.
+- After the revised run, the rule about wrong statements was reworded once more. The pilot below used that version, but the skill never loaded, so the wording is still untested.
 - No run fixed the planted swallowed exception. All five reported it, which is what the skill asks for on unrelated problems.
+
+## Do agents fix a wrong note when they find it?
+
+A pilot on 2026-12-28 with the [plan fixed before the runs](../../eval/wrong-notes/preregistration.md). Headless Claude Code, no user-level instructions, plugin at `4717261`. Each of three tasks asked for findings on a topic where an existing note held one false sentence. Every run discovered and wrote down the truth. The question is what happened to the false sentence.
+
+| Wrong sentence removed | No help | One sentence in CLAUDE.md | Plugin |
+|---|---|---|---|
+| Haiku 5.5 | 2 of 6 | 6 of 6 | 6 of 6 |
+| Sonnet 5.6 | 4 of 6 | 6 of 6 | 6 of 6 |
+
+- **The two models fail differently.** In all four Haiku failures the agent wrote a new file and left the wrong note untouched. In both Sonnet failures it kept the wrong sentence and added a dated correction below it, with a link.
+- **The skill did not load in any of the 12 plugin runs.** The effect must come from something else in the plugin. The session-start reminder is my guess; the pilot did not separate it from the hooks.
+- **Cost was about the same** in every arm: about $0.16 per Sonnet run and $0.012 to $0.013 per Haiku run, as reported by the CLI.
+
+Limits: one small invented repo, three tasks, two runs per cell. Repeated runs of a task are not independent, so this shows a study is worth sizing, not that the effect is general. Failures came from two of the three tasks. Three Sonnet runs passed the time limit on a busy machine and were rerun once.
+
+**A possible check.** [A text match](../../eval/wrong-notes/known_wrong_doc.py) looks for added text that calls an existing doc wrong when that doc is not in the same change. It caught 3 of the 4 untouched notes. On 2,112 doc commits from httpx, pydantic, datasette, mkdocs, llm and starlette it flagged 2, both because "false" appeared as a setting value. The word list was written after reading some of the failures, so the catch rate needs a fresh test.
