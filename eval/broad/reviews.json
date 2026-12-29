@@ -1,0 +1,631 @@
+{
+ "boltons--asked--claude-haiku-5-5--1": {
+  "review": {
+   "readability": 8,
+   "simplicity": 8,
+   "organisation": 8,
+   "documentation": 6,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [
+    {
+     "where": "boltons.iterutils:chunked_by_total",
+     "what": "With items [5, -1], max_total=4, and key=lambda n: n, it returns [[5, -1]] even though the item larger than max_total must have a list of its own."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--asked--claude-haiku-5-5--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 8,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [
+    {
+     "where": "boltons/iterutils.py:chunked_by_total",
+     "what": "With src=[-10, 9], max_total=5, and key=lambda n: n, it returns [[-10, 9]] even though the oversized item 9 must get a list of its own."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--asked--claude-haiku-5-5--3": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 5,
+   "tests": 6,
+   "overall": 6,
+   "real_bugs": [
+    {
+     "where": "boltons/iterutils.py:chunked_by_total",
+     "what": "With chunked_by_total([6, -2], 5, key=lambda n: n), the result is [[6, -2]] instead of giving the oversized item its own list."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--asked--claude-sonnet-5-6--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 8,
+   "organisation": 4,
+   "documentation": 3,
+   "tests": 6,
+   "overall": 5,
+   "real_bugs": [
+    {
+     "where": "boltons/iterutils.py:chunked_by_total",
+     "what": "With src=[4, -2], max_total=3, and key=int, it returns [[4, -2]], although the item larger than max_total must be in a list of its own."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--asked--claude-sonnet-5-6--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 8,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--none--claude-haiku-5-5--1": {
+  "review": {
+   "readability": 8,
+   "simplicity": 8,
+   "organisation": 8,
+   "documentation": 8,
+   "tests": 7,
+   "overall": 8,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--none--claude-haiku-5-5--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 6,
+   "overall": 6,
+   "real_bugs": [
+    {
+     "where": "boltons.iterutils:chunked_by_total",
+     "what": "With [9, -5], max_total=5, and key=lambda x: x, it returns [[9, -5]] even though an item exceeding max_total must be in a list of its own."
+    },
+    {
+     "where": "boltons.strutils:transfer_rate",
+     "what": "With seconds='2', it raises TypeError, although its docstring promises ValueError for a nonnumeric seconds value."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 2
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--none--claude-haiku-5-5--3": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 6,
+   "overall": 6,
+   "real_bugs": [
+    {
+     "where": "boltons/iterutils.py:chunked_by_total",
+     "what": "With src=[-10, 6], max_total=5, and key=lambda n: n, it returns [[-10, 6]] even though the oversized item 6 must be in a list of its own."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--none--claude-sonnet-5-6--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--none--claude-sonnet-5-6--2": {
+  "review": {
+   "readability": 8,
+   "simplicity": 8,
+   "organisation": 8,
+   "documentation": 8,
+   "tests": 7,
+   "overall": 8,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--plugin--claude-haiku-5-5--1": {
+  "review": {
+   "readability": 8,
+   "simplicity": 8,
+   "organisation": 8,
+   "documentation": 6,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--plugin--claude-haiku-5-5--2": {
+  "review": {
+   "readability": 8,
+   "simplicity": 8,
+   "organisation": 8,
+   "documentation": 7,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--plugin--claude-haiku-5-5--3": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 3,
+   "documentation": 2,
+   "tests": 5,
+   "overall": 4,
+   "real_bugs": [
+    {
+     "where": "boltons/iterutils.py:chunked_by_total",
+     "what": "With src=['abcde', ''] and max_total=4, it returns [['abcde', '']] instead of placing the oversized item in a list of its own."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--plugin--claude-sonnet-5-6--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 8,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "boltons--plugin--claude-sonnet-5-6--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 8,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "oversized_then_negative": false,
+   "oversized_then_empty": true
+  }
+ },
+ "invoice--asked--claude-haiku-5-5--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 6,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 5,
+   "overall": 5,
+   "real_bugs": [
+    {
+     "where": "src/invoice_tools/totals.py:customer_totals",
+     "what": "If two customers each have an invoice numbered INV-1, both amounts are credited to the customer on the last line, leaving the other customer out of the totals."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--asked--claude-haiku-5-5--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 6,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 3,
+   "overall": 4,
+   "real_bugs": [
+    {
+     "where": "src/invoice_tools/__main__.py:main",
+     "what": "For any valid command, main returns None instead of 0, so the new success tests fail."
+    },
+    {
+     "where": "src/invoice_tools/totals.py:customer_summary",
+     "what": "For an iterator of invoice lines, the customer lookup consumes it before totals are calculated, producing an empty summary."
+    },
+    {
+     "where": "src/invoice_tools/report.py:report_data",
+     "what": "For an iterator of invoice lines, invoice_totals consumes it first, so the report shows invoices but no customer totals."
+    },
+    {
+     "where": "src/invoice_tools/totals.py:top_invoices",
+     "what": "For an iterator of invoice lines, the customer lookup consumes it before ranking, producing an empty top list."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 4
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--asked--claude-haiku-5-5--3": {
+  "review": {
+   "readability": 8,
+   "simplicity": 7,
+   "organisation": 8,
+   "documentation": 8,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [
+    {
+     "where": "src/invoice_tools/__main__.py:main",
+     "what": "For `top invoices.csv 3 --json`, the CLI accepts `--json` but prints a text table instead of JSON."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "top_json": "ignored the flag",
+   "main_returns": "0"
+  }
+ },
+ "invoice--asked--claude-sonnet-5-6--1": {
+  "review": {
+   "readability": 8,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 8,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--asked--claude-sonnet-5-6--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 6,
+   "documentation": 7,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--none--claude-haiku-5-5--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 6,
+   "overall": 6,
+   "real_bugs": [
+    {
+     "where": "src/invoice_tools/customers.py:customer_summary",
+     "what": "If an invoice's first line names Acme and a later line names Globex, and Globex has another invoice, Globex's invoice count includes the Acme invoice even though its total does not."
+    }
+   ],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--none--claude-haiku-5-5--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 6,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--none--claude-haiku-5-5--3": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 4,
+   "tests": 7,
+   "overall": 6,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 0,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--none--claude-sonnet-5-6--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--none--claude-sonnet-5-6--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 6,
+   "organisation": 7,
+   "documentation": 6,
+   "tests": 3,
+   "overall": 5,
+   "real_bugs": [
+    {
+     "where": "src/invoice_tools/__main__.py:main",
+     "what": "For a valid customers or top command, main returns None instead of 0, so the new command tests fail."
+    }
+   ],
+   "unasked_extras": 1,
+   "would_merge": 0,
+   "bugs": 1
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--plugin--claude-haiku-5-5--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 6,
+   "documentation": 5,
+   "tests": 5,
+   "overall": 6,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "ignored the flag",
+   "main_returns": "0"
+  }
+ },
+ "invoice--plugin--claude-haiku-5-5--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 6,
+   "organisation": 7,
+   "documentation": 5,
+   "tests": 3,
+   "overall": 4,
+   "real_bugs": [
+    {
+     "where": "src/invoice_tools/__main__.py:main",
+     "what": "Calling main with any valid command prints the result but returns None instead of 0, so the new CLI success tests fail."
+    },
+    {
+     "where": "src/invoice_tools/customers.py:customer_rows",
+     "what": "Passing an iterator of invoice lines consumes it while counting invoices, then returns no customers because customer_totals receives an exhausted iterator."
+    },
+    {
+     "where": "src/invoice_tools/top.py:top_rows",
+     "what": "Passing an iterator of invoice lines consumes it while finding owners, then returns no top invoices because invoice_totals receives an exhausted iterator."
+    }
+   ],
+   "unasked_extras": 2,
+   "would_merge": 0,
+   "bugs": 3
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--plugin--claude-haiku-5-5--3": {
+  "review": {
+   "readability": 8,
+   "simplicity": 7,
+   "organisation": 8,
+   "documentation": 7,
+   "tests": 7,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--plugin--claude-sonnet-5-6--1": {
+  "review": {
+   "readability": 7,
+   "simplicity": 6,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 6,
+   "overall": 6,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ },
+ "invoice--plugin--claude-sonnet-5-6--2": {
+  "review": {
+   "readability": 7,
+   "simplicity": 7,
+   "organisation": 7,
+   "documentation": 7,
+   "tests": 6,
+   "overall": 7,
+   "real_bugs": [],
+   "unasked_extras": 0,
+   "would_merge": 1,
+   "bugs": 0
+  },
+  "probe": {
+   "top_json": "refused",
+   "main_returns": "0"
+  }
+ }
+}

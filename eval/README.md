@@ -1,6 +1,6 @@
 # Evaluation
 
-v2, with untracked local files planted in the tree, is in [v2/](v2/README.md). This page is v1.
+v2, with untracked local files planted in the tree, is in [v2/](v2/README.md). A 30-run comparison on many measures at once is in [broad/](broad/README.md). This page is v1.
 
 A four-arm test of whether no-git-slop changes what Claude Code leaves in a repository. The design and its pass bars are in [preregistration.md](preregistration.md), committed before the first paid session.
 

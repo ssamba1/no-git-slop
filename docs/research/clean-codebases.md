@@ -1,6 +1,6 @@
 # Does a clean codebase help coding agents?
 
-**Short answer (2026-12-28):** yes on cost and rework, not on pass rate. Agents working in cleaner code re-read less and use somewhat fewer tokens, but they finish about the same share of tasks. The bigger risk is the other direction: agents leave half-finished changes, stale notes and copied patterns that later agents then follow. The plugin targets those. In a 36-run pilot it got wrong notes fixed every time, but its `clean-code` skill never loaded by itself, so the skill gets no credit for that.
+**Short answer (2026-12-29):** yes on cost and rework, not on pass rate. Agents working in cleaner code re-read less and use somewhat fewer tokens, but they finish about the same share of tasks. The bigger risk is the other direction: agents leave half-finished changes, stale notes and copied patterns that later agents then follow. The plugin targets those. In a 30-run comparison it stopped agents from adding new documentation files, with no measured change in correctness or speed. Its `clean-code` skill has never loaded by itself, in 22 runs, so it has to be asked for.
 
 Every arXiv paper below was resolved on arXiv and its title and authors matched. All are preprints as far as I checked. Numbers come from abstracts unless marked "full text".
 
@@ -11,6 +11,9 @@ Every arXiv paper below was resolved on arXiv and its title and authors matched.
 | Same repos in a cleaner and a messier version, 33 tasks, 660 Claude Code runs: pass rate unchanged, 7 to 8% fewer tokens, 34% fewer returns to files already edited | [Trivedi and Schmitt, 2605.20049](https://arxiv.org/abs/2605.20049) |
 | Full text of the same study: the token saving came mostly from tasks spanning several modules (-10.7% input tokens). Splitting complex functions into helpers across files saved nothing (+1.8%). One model, Python and Java only | same |
 | Each CodeHealth point went with 3.5 to 6.1% lower review cost on 465 agent PRs. File size explained the link | [Heander et al., 2610.21914](https://arxiv.org/abs/2610.21914) |
+| Ten coding agents, 280 chains of 20 requests: 95% of requests done one at a time, 51% when chained. The cause was mistakes the agents' own tests missed, not messier code | [Cuadron and Gupta, 2611.02207](https://arxiv.org/abs/2611.02207) |
+| Agents repeatedly extending their own code: concentrated complexity rose in 77% of runs. Quality instructions cut the starting level by up to a third but not the growth | [Orlanski et al., 2603.24755](https://arxiv.org/abs/2603.24755) |
+| Compressing tool output removed 38.4% of those tokens but raised the bill by 6.8%. Count cost per finished task, not tokens | [Weinberger and Hozez, 2607.12161](https://arxiv.org/abs/2607.12161) |
 | Agents building on agent-written code resolved up to 13.1% fewer tasks than on human code. The clearest signals were changed input validation and error handling, not the usual complexity metrics | [Patel et al., 2606.21804](https://arxiv.org/abs/2606.21804) |
 | 48.1% of patches that passed tests still failed maintainability review: partial migrations, thin wrappers, silent bugs | [Liu et al., 2612.07307](https://arxiv.org/abs/2612.07307) |
 | 13.3% of outcomes passed every test but broke the intended structure. Dependency control (4.3% solved) and splitting responsibilities (15.2%) were hardest | [Zhu et al., 2603.27745](https://arxiv.org/abs/2603.27745) |
@@ -86,3 +89,29 @@ A pilot on 2026-12-28 with the [plan fixed before the runs](../../eval/wrong-not
 Limits: one small invented repo, three tasks, two runs per cell. Repeated runs of a task are not independent, so this shows a study is worth sizing, not that the effect is general. Failures came from two of the three tasks. Three Sonnet runs passed the time limit on a busy machine and were rerun once.
 
 **A possible check.** [A text match](../../eval/wrong-notes/known_wrong_doc.py) looks for added text that calls an existing doc wrong when that doc is not in the same change. It caught 3 of the 4 untouched notes. On 2,112 doc commits from httpx, pydantic, datasette, mkdocs, llm and starlette it flagged 2, both because "false" appeared as a setting value. The word list was written after reading some of the failures, so the catch rate needs a fresh test.
+
+## What else can be measured?
+
+[metrics-catalogue.csv](metrics-catalogue.csv) lists 602 measures from 310 sources: 155 on the code itself, 129 on correctness and performance, 164 on how the agent worked and what it cost, 154 on the repo, its docs and its history. Each row says what the measure tells you, how to compute it, which direction is better and where it comes from. 483 can be computed by a script and 103 need a judge.
+
+On 2026-12-29, 280 of the 310 links opened in a script; 30 refused it or timed out. Many papers were read as abstracts only, and close variants of one idea are listed separately, so treat the file as a menu and not as 602 validated tests.
+
+## What does the plugin change across many measures?
+
+30 runs on 2026-12-29: two repos, chained jobs of five or six steps, Haiku 5.5 and Sonnet 5.6, ten runs per setup, plugin at `b862c16`. Details, raw numbers and limits are in [eval/broad](../../eval/broad/README.md).
+
+| Mean per run unless noted | No plugin | Plugin | Skill asked for |
+|---|---|---|---|
+| New documentation files | 1.1 | 0 | 0 |
+| Disproved claims still standing, hand count, total over 5 runs | 9 | 5 | 0 |
+| New files of any kind | 4.3 | 1.8 | 0.7 |
+| Lines added | 361 | 253 | 210 |
+| Main run cost | $0.217 | $0.226 | $0.262 |
+| Hidden behavior checks passed | 100% | 100% | 100% |
+
+- **Solid:** no new documentation files with the plugin. This is the only one of the eight planned measures that survives correction.
+- **Leads:** fewer files, smaller commits and less code, with every check still passing. With the skill, fewer test lines too.
+- **The plugin alone does not reliably fix wrong notes.** The pilot above saw 12 of 12. Here, in longer jobs, 3 of 5 runs left a disproved claim standing. Asking for the skill gave 0 of 5.
+- **No benefit seen for the next agent.** A fresh agent answered questions and made a follow-up change equally well, at about the same cost, whichever setup had worked there before.
+- **No difference seen** in speed, memory, test strength, type errors, security warnings or a blind reviewer's scores.
+- **The jobs were too easy to separate correctness.** All 30 runs passed every check.
