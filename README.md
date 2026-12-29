@@ -77,7 +77,7 @@ no-git-slop explain [rule]                                      what a rule does
 no-git-slop doctor                                              what it sees in this repo
 ```
 
-`ngs` is a short alias. Skills: `/no-git-slop:clean-code` (how to write code and notes that keep the repo easy to work in; Claude can load it by itself when you ask for code or docs), `/no-git-slop:tidy` (end-of-task cleanup), `/no-git-slop:commit` (split work into small commits), `/no-git-slop:learn` (tune the config). Agents: `slop-minimizer` (strip what the task didn't need) and `slop-reviewer` (read-only review).
+`ngs` is a short alias. Skills: `/no-git-slop:clean-code` (how to write code and notes that keep the repo easy to work in; call it yourself: Claude never loaded it unprompted in a 12-run pilot), `/no-git-slop:tidy` (end-of-task cleanup), `/no-git-slop:commit` (split work into small commits), `/no-git-slop:learn` (tune the config). Agents: `slop-minimizer` (strip what the task didn't need) and `slop-reviewer` (read-only review).
 
 ## Configure
 
